@@ -9,3 +9,5 @@
 * cd coseng/target
 * LINUX: java -jar com.sios.stc.coseng-1.0-jar-with-dependencies.jar /tmp/linux-simple.json
 * WINDOWS: java -jar com.sios.stc.coseng-1.0-jar-with-dependencies.jar C:\Windows\Temp\windows-simple.json
+
+This will execute a simple test LOCALLY to connect to Google and Bing web pages. The Chrome and Firefox tests will be executed in parallel. The test results will be under the localParam;testReportDirectory path. The TestNG suites used for the test are located at localParam;jarSuiteDirectory.
