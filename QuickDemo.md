@@ -1,13 +1,28 @@
-* Assumes Firefox and Chrome browsers (either Linux or Windows)
-* Assumes Java1.7+ installed
-* Assure Selenium Chrome driver is installed; Firefox has a self-contained WebDriver (If on Windows assure IE driver is also installed)
-* Clone project [git clone https://github.com/siostechcorp/coseng.git]
-* cd coseng
-* LINUX: cp json/linux-simple.json /tmp/. (Edit all localParam to reflect your setup)
-* WINDOWS: cp json/windows-simple.json C:\Windows\Temp\. (Edit all localParam to reflect your setup)
-* mvn package
-* cd coseng/target
-* LINUX: java -jar com.sios.stc.coseng-1.0-jar-with-dependencies.jar /tmp/linux-simple.json
-* WINDOWS: java -jar com.sios.stc.coseng-1.0-jar-with-dependencies.jar C:\Windows\Temp\windows-simple.json
+This will execute a simple Selenium search form test for the search sites Google, Bing, DuckDuckGo and Ask. It will create an individual Selenium/TestNG for each platform browser. It will then launch a web driver in parallel with the respective TestNG `<suite parallel="tests|classes|methods">` parallelization. It will not use any Selenium-HUB grid servers. For example running the demonstration on linux will spawn 6 web driver for Chrome and 6 web driver for Firefox.
 
-This will execute a simple test LOCALLY to connect to Google and Bing web pages. The Chrome and Firefox tests will be executed in parallel. The test results will be under the localParam;testReportDirectory path. The TestNG suites used for the test are located at localParam;jarSuiteDirectory.
+* Java
+
+    - (Linux) Java1.8+ or OpenJDK-8
+    - (Windows) Java1.8+
+* Download COSENG Java JAR with dependencies
+
+    - (Linux & Windows) [coseng-2.0.0](https://github.com/siostechcorp/coseng/releases/download/v2.0.0/coseng-2.0.0-jar-with-dependencies.jar)
+* Read COSENG Help
+
+    - (Linux & Windows) `java -jar coseng-2.0.0-jar-with-dependencies.jar -help`
+* Browsers
+
+    - (Linux) Requires Chrome and Firefox
+    - (Windows) Requires Chrome, Firefox, Internet Explorer 11 and Edge
+* Web Drivers
+
+    - **NOTE** Each respective browser's web driver should support the installed browser version!
+    - (Linux) Requires chromedriver and geckodriver
+    - (Windows) Requires chromedirver.exe, geckodriver.exe, IEDriverServer.exe and MicrosoftWebDriver.exe
+    - After reviewing the `coseng -help`, if the default locations of the browser's web driver is different from your environment create a `node.json` file. Populate `node.json` with the absolute paths of the respective browser's web driver.
+
+* Run Demo
+
+    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo` (if defaults OK)
+    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo -node node.json` (custom web driver paths)
+
