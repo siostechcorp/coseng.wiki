@@ -3,4 +3,4 @@ Concurrent Selenium TestNG (COSENG) is a Java implementation supporting concurre
 * [QuickDemo](wiki/QuickDemo)
 * [WebDriver Sources](wiki/WebDriver-Sources)
 * [Features](wiki/Features)
-* [HowTo](wiki/HowTo)
+* [Eclipse IDE HowTo](wiki/Eclipse-IDE-HowTo)
