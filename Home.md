@@ -1,7 +1,8 @@
 Concurrent Selenium TestNG (COSENG) is a Java implementation supporting concurrent (parallel) TestNG and Selenium UI testing.
 
-* Run Selenium/TestNG UI tests concurrently!
+* Run Selenium/TestNG UI tests concurrently supporting TestNG parallel mode `<suite parallel="none|tests|classes|methods">`
 * Run with **ONE** web driver that persists and is utilized across _all_ TestNG suite XML. Thus, a complex end to end test can be achieved with each successive suite picking up where the previous ended
+* Access the web driver in TestNG/Selenium test classes as _**easily**_ as `WebDriver webDriver = getWebDriver();` and let COSENG manage the web driver life cycle
 * Run tests exclusively or in any combination of local execution and Selenium GRID
 * TestNG/Selenium test classes extend [CosengRunner](https://github.com/siostechcorp/coseng/blob/master/src/main/java/com/sios/stc/coseng/run/CosengRunner.java)
     - Example [Google.java](https://github.com/siostechcorp/coseng/blob/master/src/main/java/com/sios/stc/coseng/tests/demo/Google.java)
