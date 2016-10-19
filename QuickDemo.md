@@ -17,13 +17,17 @@ This will execute a simple Selenium search form test for the search sites Google
 * Web Drivers
 
     - **NOTE!** Each respective browser's web driver should support the installed browser version; if there is a mismatch tests may fail.
+    - See [WebDriver Sources](wiki/WebDriver-Sources)
     - (Linux) Requires chromedriver and geckodriver
     - (Windows) Requires chromedriver.exe, geckodriver.exe, IEDriverServer.exe and MicrosoftWebDriver.exe
     - After reviewing the `coseng -help`, if the default locations of the browser's web driver is different from your environment create a `node.json` file. Populate `node.json` with the absolute paths of the respective browser's web driver.
+    - If you can't/haven't/won't install all supported platform browsers, copy [suite-files.json](https://github.com/siostechcorp/coseng/blob/master/src/main/resources/coseng/tests/demo/suite-files.json) and change `"browser": "all"` to reflect the specific browser you want to test against. ie `"browser": "chrome"` or `"browser": "firefox"` or `"browser": "edge"` or `"browser": "ie"`
 * Run Demo
 
-    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo` (if defaults OK)
-    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo -node node.json` (w/ custom web driver paths)
+    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo` (if node defaults OK)
+    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo -node node.json` (w/ custom node web driver paths)
+    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo -tests suite-files.json` (w/ specific browser; OK node defaults)
+    - `java -jar coseng-2.0.0-jar-with-dependencies.jar -demo -tests suite-files.json -node node.json` (w/ specific browser; w/ custom node web driver paths)
 * Demo Details
 
     - Coseng Test executed
