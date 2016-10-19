@@ -1,12 +1,9 @@
 * Run Selenium/TestNG UI tests concurrently!
-* Run tests exclusively or in any combination of local or via Selenium GRID.
-* Concurrent tests are defined via JSON and composed of a set of individual tests.
-* Individual tests are composed of one or more TestNG suites; being executed serially.
-* The Java Selenium/TestNG tests are extended from Base.
-* The Base class handles capture of the correct Selenium WebDriver for each test based on the JSON test configuration.
-* Each test is saved as a TestNG report and uniquely identified by the browser, run location, platform, browser and time.
-* Screenshots are available and when called are saved in the TestNG report output directory.
-* Will accommodate IE*, IE9, IE10, IE11, FIREFOX, CHROME
-* Will accommodate WINDOWS, LINUX
-* Will execute on either Windows or Linux
-* Can be imported as an Eclipse project to execute tests -OR- bundled into an executable JAR for portable test execution.
+* Run tests exclusively or in any combination of local execution and Selenium GRID
+* TestNG/Selenium test classes extend [CosengRunner](https://github.com/siostechcorp/coseng/blob/master/src/main/java/com/sios/stc/coseng/run/CosengRunner.java)
+    - Example [Google.java](https://github.com/siostechcorp/coseng/blob/master/src/main/java/com/sios/stc/coseng/tests/demo/Google.java)
+    - CosengRunner provides the appropriate web driver at the appropriate level of parallelization; so all that is needed to use the web driver for the test is `WebDriver webDriver = getWebDriver();`
+    - CosengRunner also provides convenience methods to access other commonly used web driver derivatives such as Actions, WebDriverWait, JavascriptExecutor, Angular NgWebDriver
+    - CosengRunner additionally wraps Selenium WebElement as an object. The convenience allows for `WebElement searchForm = newWebElement(By.id(ELEMENT_SEARCHFORM)); searchForm.find(); Assert.assertTrue(searchForm.isDisplayed());` along with `WebElements we = getWebElements(); we.findAll()`
+    - Other conveniences with [WebDriverUtil](https://github.com/siostechcorp/coseng/blob/master/src/main/java/com/sios/stc/coseng/run/WebDriverUtil.java) via `WebDriverUtil = getWebDriverUtil()` include methods such as `saveScreenshot`, `currentUrlContains`, `currentUrlEquals`, `acceptInvalidSSLCertificate` (for supported browsers), `uploadFile` (both local and grid)
+* Leverages TestNG HTML reporting and creates custom reports per test per browser
