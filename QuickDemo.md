@@ -1,4 +1,4 @@
-This will execute a simple Selenium search form test for the search sites Google, Bing, DuckDuckGo and Ask. It will create an individual Selenium/TestNG for each platform browser. It will then launch a web driver in parallel with the respective TestNG `<suite parallel="tests|classes|methods">` parallelization. It will not use any Selenium-HUB grid servers. For example running the demonstration on linux will spawn 6 web driver for Chrome and 6 web driver for Firefox.
+This will execute a simple Selenium search form test for the search sites Google, Bing, DuckDuckGo and Ask. It will create an individual Selenium/TestNG for each platform browser. It will then launch a web driver in parallel with the respective TestNG `<suite parallel="tests|classes|methods">` parallelization mode. It will not use any Selenium-HUB grid servers. For example running the demonstration on linux will spawn 6 web driver for Chrome and 6 web driver for Firefox.
 
 * Java
 
@@ -18,7 +18,7 @@ This will execute a simple Selenium search form test for the search sites Google
 
     - **NOTE** Each respective browser's web driver should support the installed browser version!
     - (Linux) Requires chromedriver and geckodriver
-    - (Windows) Requires chromedirver.exe, geckodriver.exe, IEDriverServer.exe and MicrosoftWebDriver.exe
+    - (Windows) Requires chromedriver.exe, geckodriver.exe, IEDriverServer.exe and MicrosoftWebDriver.exe
     - After reviewing the `coseng -help`, if the default locations of the browser's web driver is different from your environment create a `node.json` file. Populate `node.json` with the absolute paths of the respective browser's web driver.
 
 * Run Demo
